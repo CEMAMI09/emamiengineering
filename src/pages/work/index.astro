@@ -1,0 +1,37 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import ConceptVisual from '../../components/ConceptVisual.astro';
+import Icon from '../../components/Icon.astro';
+import { conceptProjects, referenceProjects } from '../../lib/work';
+---
+<SiteLayout title="Project examples" description="See examples of software we could build and projects we’ve worked on.">
+  <section class="wrap work section" aria-labelledby="work-title">
+    <header class="work-heading">
+      <h1 class="display-heading" id="work-title">Project examples.</h1>
+      <p>These are examples of how we’d handle a few common problems. Have something else in mind? <a href="/contact/">Tell us what you’d like to build</a>.</p>
+    </header>
+    <div class="project-list">
+      {conceptProjects.map((project) => (
+        <article class="project">
+          <a class="project-link" href={`/work/${project.slug}/`}>
+            <div class="project-media"><ConceptVisual variant={project.visual} /></div>
+            <div class="project-meta">
+              <div>
+                <p class="eyebrow">{project.category}</p>
+                <h3>{project.title}</h3>
+                <p class="project-summary">{project.summary}</p>
+              </div>
+              <span class="project-arrow"><Icon name="up-right" size={21} /></span>
+            </div>
+          </a>
+        </article>
+      ))}
+    </div>
+    <aside class="reference-work" aria-labelledby="reference-title">
+      <h3 id="reference-title" class="eyebrow">Past work</h3>
+      {referenceProjects.map((project) => (
+        <a class="text-link" href={`/work/${project.slug}/`}>{project.title} <Icon name="up-right" size={16} /></a>
+      ))}
+    </aside>
+  </section>
+</SiteLayout>

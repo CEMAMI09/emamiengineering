@@ -1,0 +1,261 @@
+---
+import Icon from './Icon.astro';
+
+const stages = [
+  {
+    id: 'discover',
+    title: 'Plan',
+    intro: 'Decide what to build first.',
+    detail: 'Tell us what you’re trying to do. We’ll ask who will use it, what it needs to do, and what could get in the way.',
+    points: ['Decide who it’s for', 'Talk through limits and risks', 'Agree on what to build first'],
+    visualTitle: 'Project plan',
+    visualRows: ['User goals', 'Requirements', 'First release'],
+  },
+  {
+    id: 'design',
+    title: 'Design',
+    intro: 'Work out how it will fit together.',
+    detail: 'We sketch the screens, work out where the data goes, and decide how to connect to the tools you already use.',
+    points: ['Sketch how people will use it', 'Plan how data moves', 'Choose the tools for the job'],
+    visualTitle: 'System design',
+    visualRows: ['App', 'API', 'Data'],
+  },
+  {
+    id: 'build',
+    title: 'Build',
+    intro: 'Try the software as we build it.',
+    detail: 'We share working versions as we go, so you can test them and tell us where we need to make changes.',
+    points: ['Share working versions', 'Get feedback from your team', 'Test the most important features'],
+    visualTitle: 'Test build',
+    visualRows: ['Screen review', 'Integration tests', 'Release checks'],
+  },
+  {
+    id: 'launch',
+    title: 'Launch',
+    intro: 'Release it and show you how to run it.',
+    detail: 'We launch the software, set up alerts, and show your team how to keep it running.',
+    points: ['Release when your team is ready', 'Set up alerts for problems', 'Walk your team through the system'],
+    visualTitle: 'Ready to release',
+    visualRows: ['Release ready', 'Alerts set up', 'Setup guide written'],
+  },
+] as const;
+const pointIcons = ['frame', 'flow', 'layers'] as const;
+---
+<section id="studio" class="delivery-section section" aria-labelledby="studio-title">
+  <div class="wrap">
+    <header class="delivery-intro">
+      <p class="eyebrow">How we work</p>
+      <h2 id="studio-title" class="display-heading">What it’s like to work with us.</h2>
+      <p>You can come to us with a rough idea, a detailed plan, or code you already have. Here’s what happens next.</p>
+    </header>
+    <div class="delivery-stages">
+      {stages.map(({ id, title, intro, detail, points, visualTitle, visualRows }, index) => (
+        <details class:list={['delivery-stage', `delivery-${id}`]} name="delivery-stage" open={index === 0}>
+          <summary class="stage-summary">
+            <span class="stage-heading">{title}<span class="stage-toggle"><Icon name="down" size={18} /></span></span>
+            <span class="stage-intro">{intro}</span>
+            <span class="stage-watermark" aria-hidden="true"><i></i><i></i><i></i></span>
+          </summary>
+          <div class="stage-details">
+            <p>{detail}</p>
+            <ul>{points.map((point, pointIndex) => (
+              <li><span><Icon name={pointIcons[pointIndex]} size={15} /></span>{point}</li>
+            ))}</ul>
+            <figure class="stage-visual" aria-hidden="true">
+              <div class="stage-preview">
+                <div class="preview-heading"><span></span><b>{visualTitle}</b></div>
+                <div class:list={['preview-rows', id === 'design' && 'preview-flow']}>
+                  {visualRows.map((row) => <span><i></i>{row}</span>)}
+                </div>
+              </div>
+            </figure>
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  const stageBoard = document.querySelector('.delivery-stages');
+  const hoverStages = window.matchMedia('(min-width: 971px) and (hover: hover) and (pointer: fine)');
+
+  stageBoard?.addEventListener('pointermove', (event) => {
+    if (!(event instanceof PointerEvent) || event.pointerType !== 'mouse' || !hoverStages.matches) return;
+    const stage = event.target instanceof Element ? event.target.closest('.delivery-stage') : null;
+    if (stage instanceof HTMLDetailsElement && !stage.open) stage.open = true;
+  });
+
+  stageBoard?.addEventListener('click', (event) => {
+    if (!(event instanceof MouseEvent) || !event.detail || !hoverStages.matches) return;
+    if ('pointerType' in event && event.pointerType !== 'mouse') return;
+    const summary = event.target instanceof Element ? event.target.closest('.stage-summary') : null;
+    const stage = summary?.parentElement;
+    if (!(stage instanceof HTMLDetailsElement)) return;
+    event.preventDefault();
+    stage.open = true;
+  });
+</script>
+
+<style>
+  .delivery-section { border-top: 1px solid var(--line); }
+  .delivery-intro { max-width: 710px; margin: 0 auto clamp(23px, 3.8vw, 51px); text-align: center; }
+  .delivery-intro h2 { margin-top: 10px; text-wrap: balance; }
+  .delivery-intro > p:last-child { max-width: 55ch; margin: 13px auto 0; color: var(--muted); }
+
+  .delivery-stages {
+    --stage-gap: clamp(12px, 1.5vw, 22px);
+    display: grid;
+    grid-template-columns: minmax(0,var(--discover,1fr)) minmax(0,var(--design,1fr)) minmax(0,var(--build,1fr)) minmax(0,var(--launch,1fr));
+    gap: var(--stage-gap);
+    transition: grid-template-columns .47s cubic-bezier(.24,.76,.25,1);
+  }
+  .delivery-stages:has(> :nth-child(1)[open]) { --discover: 1.55fr; }
+  .delivery-stages:has(> :nth-child(2)[open]) { --design: 1.55fr; }
+  .delivery-stages:has(> :nth-child(3)[open]) { --build: 1.55fr; }
+  .delivery-stages:has(> :nth-child(4)[open]) { --launch: 1.55fr; }
+
+  .delivery-stage {
+    --stage-pad: clamp(15px, 2vw, 29px);
+    --stage-accent: #2459b2;
+    --stage-wash: #c9ddfc;
+    --stage-wash-light: #e9f2fb;
+    --stage-outline: #a9c3ea;
+    position: relative;
+    isolation: isolate;
+    min-width: 0;
+    min-height: clamp(435px, 34vw, 530px);
+    border: 1px solid #d8e1ef;
+    border-radius: 20px;
+    background: white;
+    transition: border-color .25s ease, box-shadow .35s ease;
+  }
+  .delivery-design { --stage-accent: #267073; --stage-wash: #bde4de; --stage-wash-light: #edf6f2; --stage-outline: #a9ccc8; }
+  .delivery-build { --stage-accent: #4f479e; --stage-wash: #d7d2f6; --stage-wash-light: #f1effa; --stage-outline: #c5b9ec; }
+  .delivery-launch { --stage-accent: #286650; --stage-wash: #c5e3d1; --stage-wash-light: #eef6f0; --stage-outline: #b3d6cb; }
+  .delivery-stage[open] {
+    border-color: var(--stage-outline);
+    box-shadow: 0 9px 25px #243a6810;
+  }
+  .delivery-stage:not(:last-child)::after {
+    position: absolute;
+    z-index: -1;
+    inset: 51px auto auto calc(100% - 1px);
+    width: calc(var(--stage-gap) + 4px);
+    height: 54px;
+    content: "";
+    pointer-events: none;
+    background: #fff;
+    mask:
+      radial-gradient(ellipse 49% 21px at 50% 0, transparent 97%, #000) top / 100% 50.5% no-repeat,
+      radial-gradient(ellipse 49% 21px at 50% 100%, transparent 97%, #000) bottom / 100% 50.5% no-repeat;
+  }
+
+  .stage-summary { padding: var(--stage-pad) var(--stage-pad) 12px; }
+  .stage-summary:focus-visible { outline-offset: -5px; border-radius: 17px; }
+  .delivery-stage:not([open]) .stage-summary::after { position: absolute; inset: 0; content: ""; }
+  .stage-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font: 640 clamp(1.6rem, 2.4vw, 2.33rem)/1.07 var(--display);
+    letter-spacing: -.047em;
+  }
+  .stage-toggle { flex: none; color: var(--stage-accent); transition: transform .35s ease; }
+  .delivery-stage[open] .stage-toggle { transform: rotate(180deg); }
+  .stage-intro { display: block; max-width: 26ch; margin-top: 12px; color: #4c5d75; line-height: 1.4; }
+  .delivery-stage[open] .stage-intro { color: var(--ink); font-weight: 590; }
+
+  .stage-watermark {
+    position: absolute;
+    z-index: -1;
+    inset: auto 0 0;
+    height: 52%;
+    overflow: hidden;
+    border-radius: 0 0 19px 19px;
+    background: linear-gradient(180deg, transparent, var(--stage-wash-light));
+    transition: opacity .32s ease;
+  }
+  .delivery-stage[open] .stage-watermark { opacity: 0; }
+  .stage-watermark i {
+    position: absolute;
+    display: block;
+    width: 51%;
+    aspect-ratio: 1;
+    border: 1px solid color-mix(in srgb,var(--stage-outline) 65%,white);
+    border-radius: 19%;
+    background: color-mix(in srgb,var(--stage-wash) 28%,white);
+    transform: rotate(-14deg);
+  }
+  .stage-watermark i:nth-child(1) { left: 7%; bottom: 9%; }
+  .stage-watermark i:nth-child(2) { left: 25%; bottom: -7%; }
+  .stage-watermark i:nth-child(3) { left: 43%; bottom: -23%; }
+  .delivery-design .stage-watermark i { border-radius: 48%; transform: none; }
+  .delivery-build .stage-watermark i { border-radius: 12%; transform: rotate(22deg); }
+  .delivery-launch .stage-watermark i { border-radius: 45% 12% 45% 12%; transform: rotate(11deg); }
+
+  .stage-details { padding: 0 var(--stage-pad) var(--stage-pad); }
+  .stage-details > p { max-width: 43ch; color: #4c5d75; font-size: .92rem; line-height: 1.42; }
+  .stage-details ul { list-style: none; display: grid; gap: 7px; margin: 14px 0 0; padding: 0; }
+  .stage-details li { display: flex; gap: 8px; align-items: center; color: #334661; font-size: .84rem; line-height: 1.2; }
+  .stage-details li > span { position: relative; display: grid; place-items: center; flex: none; width: 24px; aspect-ratio: 1; border-radius: 6px; background: var(--stage-wash-light); color: var(--stage-accent); }
+  .stage-details li + li > span::before { position: absolute; inset: -6px auto auto 50%; height: 5px; border-left: 1px solid var(--stage-outline); content: ""; }
+
+  .stage-visual {
+    display: grid;
+    place-items: center;
+    min-height: clamp(143px, 14vw, 189px);
+    margin-top: 15px;
+    padding: 12px;
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb,var(--stage-outline) 80%,white);
+    border-radius: 12px;
+    background: radial-gradient(ellipse at 20% 96%,var(--stage-wash) 3%,transparent 74%), linear-gradient(145deg,#f4f7fd,var(--stage-wash-light));
+  }
+  .stage-preview {
+    width: min(100%, 278px);
+    border: 1px solid var(--stage-outline);
+    border-radius: 9px;
+    background: #fbfdff;
+    color: #263958;
+    box-shadow: 0 10px 20px #2434631e, 0 0 0 4px #ffffff5f;
+    transform: rotate(-3deg);
+  }
+  .preview-heading { display: flex; align-items: center; gap: 7px; padding: 8px 9px; border-bottom: 1px solid var(--stage-outline); font-size: .79rem; }
+  .preview-heading > span { width: 7px; aspect-ratio: 1; border-radius: 50%; background: var(--stage-accent); }
+  .preview-rows { display: grid; gap: 3px; padding: 6px 8px; }
+  .preview-rows > span { display: flex; align-items: center; gap: 6px; padding: 5px 6px; border-radius: 4px; background: var(--stage-wash-light); font-size: .73rem; line-height: 1.1; }
+  .preview-rows i { width: 6px; aspect-ratio: 1; border-radius: 2px; background: var(--stage-accent); }
+  .preview-flow { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; padding-block: 12px; }
+  .preview-flow > span { position: relative; justify-content: center; padding-block: 8px; }
+  .preview-flow i { display: none; }
+  .preview-flow > span:not(:last-child)::after { position: absolute; top: 50%; left: 100%; width: 10px; border-top: 1px solid var(--stage-outline); content: ""; }
+
+  @supports selector(::details-content) and (interpolate-size: allow-keywords) and (transition-behavior: allow-discrete) {
+    @media (prefers-reduced-motion: no-preference) {
+      .delivery-stage::details-content {
+        interpolate-size: allow-keywords;
+        block-size: 0;
+        overflow: clip;
+        opacity: 0;
+        transition: block-size .39s ease, opacity .27s ease, content-visibility .39s allow-discrete;
+      }
+      .delivery-stage[open]::details-content { block-size: auto; opacity: 1; }
+    }
+  }
+  @media (min-width: 971px) {
+    .delivery-stage, .delivery-stage[open] { border-color: transparent; }
+  }
+  @media (max-width: 970px) {
+    .delivery-stages { grid-template-columns: 1fr; gap: 9px; transition: none; }
+    .delivery-stage { min-height: 0; }
+    .delivery-stage:not(:last-child)::after, .stage-watermark { display: none; }
+    .stage-summary { padding-bottom: var(--stage-pad); }
+    .stage-intro { max-width: 37ch; margin-top: 7px; }
+    .delivery-stage[open] .stage-summary { padding-bottom: 10px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .delivery-stages, .delivery-stage, .stage-watermark, .stage-toggle { transition: none; }
+  }
+</style>

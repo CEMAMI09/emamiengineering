@@ -1,0 +1,12 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import Icon from '../components/Icon.astro';
+---
+<SiteLayout title="Page not found" description="This page could not be found." indexable={false} invitation={false}>
+  <section class="wrap not-found">
+    <p class="eyebrow">404</p>
+    <h1>Page not found.</h1>
+    <p>The address may have changed.</p>
+    <a class="button button-blue" href="/">Go to the homepage <Icon name="arrow" size={18} /></a>
+  </section>
+</SiteLayout>

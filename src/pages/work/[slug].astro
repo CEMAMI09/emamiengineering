@@ -1,0 +1,66 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import Icon from '../../components/Icon.astro';
+import ConceptVisual from '../../components/ConceptVisual.astro';
+import ProjectCover from '../../components/ProjectCover.astro';
+import ProjectVisual from '../../components/ProjectVisual.astro';
+import { projects } from '../../lib/work';
+
+export function getStaticPaths() {
+  return projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
+}
+const { project } = Astro.props;
+const currentIndex = projects.findIndex(({ slug }) => slug === project.slug);
+const nextProject = projects[(currentIndex + 1) % projects.length];
+---
+<SiteLayout title={project.title} description={project.description}>
+  <article class="wrap case-study">
+    <a class="text-link page-back" href="/work/"><Icon name="back" size={18} /> Back to work</a>
+    <header class="case-header">
+      <p class="eyebrow">{project.context}</p>
+      <h1>{project.title}</h1>
+      <p class="case-deck">{project.headline}</p>
+    </header>
+    {'visual' in project ? (
+      <figure class="case-interface">
+        <ConceptVisual variant={project.visual} />
+        <figcaption>Example screen with sample data.</figcaption>
+      </figure>
+    ) : project.slug === 'medical-technology' ? (
+      <figure class="case-media">
+        <div class="case-cover"><ProjectCover priority sizes="(max-width: 690px) 94vw, (max-width: 1470px) 92vw, 1360px" /></div>
+        <figcaption>Mockup of a tool for managing connected devices.</figcaption>
+      </figure>
+    ) : (
+      <figure class="case-interface">
+        <ProjectVisual variant="struct" />
+        <figcaption>Mockup with sample data.</figcaption>
+      </figure>
+    )}
+    <div class="case-body">
+      <aside aria-label="Project topics">
+        <h2 class="eyebrow">What’s involved</h2>
+        <ul>{project.topics.map((topic) => <li>{topic}</li>)}</ul>
+      </aside>
+      <div class="case-article">
+        <p class="case-intro">{project.description}</p>
+        {project.sections.map(({ title, body }) => (
+          <section>
+            <h2>{title}</h2>
+            <p>{body}</p>
+          </section>
+        ))}
+      </div>
+    </div>
+    {project.slug === 'medical-technology' && (
+      <figure class="case-interface">
+        <ProjectVisual variant={project.slug} />
+        <figcaption>Mockup with sample data.</figcaption>
+      </figure>
+    )}
+    <a class="next-project" href={`/work/${nextProject.slug}/`}>
+      <div><span class="eyebrow">Next project</span><strong>{nextProject.title}</strong></div>
+      <Icon name="up-right" size={25} />
+    </a>
+  </article>
+</SiteLayout>

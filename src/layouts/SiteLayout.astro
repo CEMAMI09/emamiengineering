@@ -1,0 +1,49 @@
+---
+import '@fontsource-variable/figtree';
+import '@fontsource/ibm-plex-mono/latin-500.css';
+import '../styles/site.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../lib/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  invitation?: boolean;
+  indexable?: boolean;
+}
+const { title, description = site.description, invitation, indexable = true } = Astro.props;
+const documentTitle = title ? `${title} | ${site.name}` : `${site.name} — Custom Software Development`;
+const canonical = site.origin && indexable ? new URL(Astro.url.pathname, site.origin).href : undefined;
+const socialImage = canonical && new URL('/images/social-engineering.jpg', canonical).href;
+const organization = canonical && Astro.url.pathname === '/'
+  ? { '@context': 'https://schema.org', '@type': 'Organization', name: site.name, description, url: canonical, logo: new URL('/images/logo.webp', canonical).href }
+  : undefined;
+---
+<!doctype html>
+<html lang="en" id="top">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f7f3" />
+    <title>{documentTitle}</title>
+    <meta name="description" content={description} />
+    {!canonical && <meta name="robots" content="noindex" />}
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={documentTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:site_name" content={site.name} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    {socialImage && <meta property="og:image" content={socialImage} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
+    {organization && <script type="application/ld+json" set:html={JSON.stringify(organization)} />}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header />
+    <main id="main" tabindex="-1"><slot /></main>
+    <Footer invitation={invitation} />
+  </body>
+</html>

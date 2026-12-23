@@ -1,0 +1,81 @@
+---
+import Icon from './Icon.astro';
+import type { conceptProjects } from '../lib/work';
+
+interface Props { variant: (typeof conceptProjects)[number]['visual'] }
+const { variant } = Astro.props;
+const labels = {
+  dispatch: { title: 'Dispatch', icon: 'layers' },
+  intake: { title: 'Supplier intake', icon: 'flow' },
+  reporting: { title: 'Operations report', icon: 'chart' },
+  migration: { title: 'Release overview', icon: 'cloud' },
+} as const;
+const { title, icon } = labels[variant];
+const reportingBars = [44, 60, 51, 67, 75, 63, 81, 89, 72, 81, 87, 94];
+---
+<div class:list={['concept-visual', `concept-${variant}`]} aria-hidden="true">
+  <div class="concept-frame">
+    <div class="concept-window">
+      <div class="concept-toolbar">
+        <Icon name={icon} size={16} />
+        <b>{title}</b>
+        <span>Sample data</span>
+      </div>
+
+      {variant === 'dispatch' && (
+        <div class="concept-body dispatch-body">
+          <div class="dispatch-meta"><b>Weekly schedule</b><span>14–18 Sep</span></div>
+          <div class="dispatch-calendar">
+            {['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].map((day) => <span>{day}</span>)}
+            <div class="calendar-job job-install">Installation</div>
+            <div class="calendar-job job-repair">Repair</div>
+            <div class="calendar-job job-inspect">Site inspection</div>
+            <div class="calendar-job job-service">Service call</div>
+          </div>
+        </div>
+      )}
+
+      {variant === 'intake' && (
+        <div class="concept-body intake-body">
+          <div class="dispatch-meta"><b>Requests</b><span>4 in review</span></div>
+          <div class="intake-table">
+            <span>Request</span><span>Owner</span><span>Status</span>
+            <b>PO-245 · Bearings</b><span>Purchasing</span><span><i></i> Synced</span>
+            <b>PO-246 · Fasteners</b><span>Operations</span><span><i></i> In review</span>
+            <b>PO-247 · Packaging</b><span>Purchasing</span><span><i></i> Received</span>
+          </div>
+        </div>
+      )}
+
+      {variant === 'reporting' && (
+        <div class="concept-body reporting-body">
+          <div class="dispatch-meta"><b>Fulfillment</b><span>Last 12 weeks</span></div>
+          <div class="reporting-metric"><strong>96.8%</strong><span>Orders fulfilled on time</span></div>
+          <div class="reporting-chart">
+            {reportingBars.map((height) => <i style={`--bar-height: ${height}%`}></i>)}
+          </div>
+        </div>
+      )}
+
+      {variant === 'migration' && (
+        <div class="concept-body migration-body">
+          <div class="dispatch-meta"><b>Traffic allocation</b><span>Stage 2 of 4</span></div>
+          <div class="migration-meter"><span></span></div>
+          <div class="migration-legend">
+            <div><span>Existing service</span><strong>75%</strong></div>
+            <div><span>New service</span><strong>25%</strong></div>
+          </div>
+          <p><i></i> Rollback available</p>
+        </div>
+      )}
+    </div>
+    {variant === 'dispatch' && (
+      <div class="concept-phone">
+        <b>Today’s jobs</b>
+        <span>3 visits scheduled</span>
+        <p>Installation <small>9:30 AM</small></p>
+        <p>Site inspection <small>11:00 AM</small></p>
+      </div>
+    )}
+  </div>
+</div>

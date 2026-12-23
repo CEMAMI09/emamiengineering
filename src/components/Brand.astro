@@ -1,0 +1,7 @@
+---
+interface Props { light?: boolean }
+const { light = false } = Astro.props;
+---
+<a class="brand" href="/" aria-label="Emami Engineering home">
+  <img src={light ? '/images/logo-light.webp' : '/images/logo.webp'} width="768" height="143" alt="Emami Engineering" />
+</a>

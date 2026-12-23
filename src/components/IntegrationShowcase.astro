@@ -1,0 +1,164 @@
+---
+import Icon from './Icon.astro';
+
+const toolGroups = [
+  [
+    { name: 'Stripe', group: 'Payments', logo: 'stripe' },
+    { name: 'HubSpot', group: 'Customer records', logo: 'hubspot' },
+    { name: 'Shopify', group: 'Commerce', logo: 'shopify' },
+  ],
+  [
+    { name: 'Slack', group: 'Notifications', logo: 'slack' },
+    { name: 'Google Workspace', group: 'Documents', logo: 'google-workspace' },
+    { name: 'AWS', group: 'Infrastructure', logo: 'aws' },
+  ],
+] as const;
+---
+<section class="integration-section section" aria-labelledby="tools-title">
+  <div class="wrap integration-layout">
+    <div class="integration-copy">
+      <p class="eyebrow">Integrations</p>
+      <h2 class="display-heading" id="tools-title">Make your tools work together.</h2>
+      <p>Keep using the tools you know. We can connect them so a new order, payment, or customer update goes where it needs to without someone copying it by hand.</p>
+      <a class="text-link underlined" href="#integrations">See how we connect your tools <Icon name="arrow" size={17} /></a>
+    </div>
+    <figure class="integration-board">
+      <figcaption class="eyebrow">Tools we can connect</figcaption>
+      <div class="integration-map">
+        <div class="integration-hub">
+          <span><Icon name="flow" size={25} /></span>
+          <b>Your application</b>
+        </div>
+        {toolGroups.map((tools, index) => (
+          <div class:list={['tool-group', index === 0 ? 'tool-group-left' : 'tool-group-right']}>
+            <ul>
+              {tools.map(({ name, group, logo }) => (
+                <li>
+                  <span class="tool-symbol"><img src={`/images/integrations/${logo}.svg`} width="20" height="20" alt="" loading="lazy" /></span>
+                  <div><b>{name}</b><span>{group}</span></div>
+                </li>
+              ))}
+            </ul>
+            <div class="tool-branches" aria-hidden="true"><i></i></div>
+          </div>
+        ))}
+      </div>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .integration-section { background: #e9eef8; border-block: 1px solid #d1dbef; }
+  .integration-layout { display: grid; grid-template-columns: minmax(0,.82fr) minmax(0,1.18fr); align-items: center; gap: clamp(25px, 4.2vw, 66px); }
+  .integration-copy h2 { margin-block: 11px 15px; max-width: 14ch; }
+  .integration-copy > p:not(.eyebrow) { color: #3d495f; max-width: 40ch; }
+  .integration-copy a { margin-top: 11px; }
+
+  .integration-board {
+    --network-line: #7899d3;
+    padding: clamp(13px, 2.5vw, 32px);
+    border: 1px solid #cad8f1;
+    border-radius: 12px;
+    background: radial-gradient(circle at center, #e0eaff, transparent 72%), #f5f8ff;
+  }
+  .integration-board figcaption { color: #395e9e; }
+  .integration-map {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) minmax(85px,.32fr) minmax(0,1fr);
+    padding-block: clamp(14px, 2.7vw, 35px) 3px;
+    background-image: radial-gradient(#adc0e164 .8px, transparent .8px);
+    background-size: 14px 14px;
+    background-position: center;
+  }
+  .integration-hub {
+    grid-area: 1 / 2;
+    align-self: center;
+    display: grid;
+    justify-items: center;
+    gap: 8px;
+    padding: 12px 7px;
+    border: 1px solid #2b54b8;
+    border-radius: 8px;
+    background: #213f9f;
+    box-shadow: 0 5px 19px #1e3f9438;
+    color: #fff;
+    text-align: center;
+  }
+  .integration-hub > span { display: grid; place-items: center; width: 37px; aspect-ratio: 1; border-radius: 6px; background: #ffffff27; }
+  .integration-hub b { font-size: .84rem; line-height: 1.17; }
+  .tool-group { display: grid; min-width: 0; }
+  .tool-group-left { grid-area: 1 / 1; grid-template-columns: minmax(0,1fr) clamp(18px,3.1vw,44px); }
+  .tool-group-right { grid-area: 1 / 3; grid-template-columns: clamp(18px,3.1vw,44px) minmax(0,1fr); }
+  .tool-group-right ul { grid-column: 2; grid-row: 1; }
+  .tool-group-right .tool-branches { grid-column: 1; grid-row: 1; }
+  .tool-group ul { list-style: none; display: grid; grid-template-rows: repeat(3, minmax(54px,1fr)); gap: 9px; margin: 0; padding: 0; }
+  .tool-group li {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    padding: 8px 9px;
+    border: 1px solid #cbd8ed;
+    border-radius: 6px;
+    background: #fff;
+    box-shadow: 0 2px 8px #284a8410;
+  }
+  .tool-group li::after {
+    position: absolute;
+    content: "";
+    top: calc(50% - 3px);
+    width: 6px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #668bcf;
+  }
+  .tool-group-left li::after { right: -3px; }
+  .tool-group-right li::after { left: -3px; }
+  .tool-symbol {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border: 1px solid #e7edf9;
+    border-radius: 6px;
+    background: #f7f9fd;
+  }
+  .tool-symbol img { width: 20px; height: 20px; object-fit: contain; }
+  .tool-group li > div { min-width: 0; }
+  .tool-group li b, .tool-group li div > span { display: block; overflow-wrap: anywhere; }
+  .tool-group li b { font-size: .89rem; line-height: 1.16; }
+  .tool-group li div > span { margin-top: 3px; color: #4c5c75; font-size: .72rem; line-height: 1.2; }
+
+  .tool-branches { position: relative; align-self: stretch; }
+  .tool-branches::before, .tool-branches::after { position: absolute; content: ""; }
+  .tool-branches::before { inset: calc(100% / 6 - 3px) 35% calc(100% / 6 - 3px) 0; border: 1px solid var(--network-line); border-left: 0; border-radius: 0 8px 8px 0; }
+  .tool-group-right .tool-branches::before { inset-inline: 35% 0; border-left: 1px solid var(--network-line); border-right: 0; border-radius: 8px 0 0 8px; }
+  .tool-branches::after { top: 50%; left: 0; right: 0; border-top: 1px solid var(--network-line); }
+  .tool-branches i { position: absolute; z-index: 1; top: calc(50% - 3px); right: calc(35% - 3px); width: 6px; aspect-ratio: 1; border-radius: 50%; background: #668bcf; }
+  .tool-group-right .tool-branches i { right: auto; left: calc(35% - 3px); }
+
+  @media (max-width: 960px) {
+    .integration-layout { grid-template-columns: 1fr; }
+    .integration-board { width: min(100%, 710px); }
+  }
+  @media (max-width: 530px) {
+    .integration-map { grid-template-columns: minmax(0,1fr) clamp(61px,18vw,86px) minmax(0,1fr); }
+    .tool-group-left { grid-template-columns: minmax(0,1fr) 12px; }
+    .tool-group-right { grid-template-columns: 12px minmax(0,1fr); }
+    .integration-hub { padding: 8px 4px; gap: 5px; }
+    .integration-hub > span { width: 27px; }
+    .integration-hub :global(svg) { width: 16px; height: 16px; }
+    .integration-hub b { font-size: .69rem; }
+    .tool-group li { padding: 7px 5px; gap: 4px; }
+    .tool-group li b { font-size: .76rem; }
+    .tool-group li div > span { font-size: .65rem; }
+    .tool-symbol { width: 22px; height: 22px; }
+    .tool-symbol img { width: 15px; height: 15px; }
+    .tool-branches i { display: none; }
+  }
+  @media (max-width: 360px) {
+    .tool-group li { flex-direction: column; align-items: start; justify-content: center; }
+  }
+</style>

@@ -1,0 +1,61 @@
+---
+interface Props { variant: 'struct' | 'medical-technology' }
+const { variant } = Astro.props;
+const traces = 'M0 88 12 88 22 85 34 87 50 75 63 78 77 65 91 67 105 77 119 58 134 61 150 52 162 61 176 48 190 56 203 68 219 64 233 49 248 60 263 36 275 44 288 34 304 42 316 22 332 32 347 25 361 40 375 28 390 31 405 18 420 23';
+---
+{variant === 'struct' ? (
+  <div class="project-visual visual-struct" aria-hidden="true">
+    <div class="instrument">
+      <div class="instrument-bar">
+        <span class="struct-mark">▨</span> Struct <span class="instrument-divider"></span> Telemetry
+        <span class="instrument-demo">Sample data</span>
+      </div>
+      <div class="instrument-main">
+        <div class="instrument-sidebar">
+          <span>DEVICES</span>
+          <strong><i></i> Node 01</strong>
+          <span><i></i> Node 02</span>
+          <span><i></i> Node 03</span>
+        </div>
+        <div class="instrument-content">
+          <span class="instrument-label">NODE 01 / TEMPERATURE</span>
+          <div class="instrument-value">36.8 <small>°C</small></div>
+          <svg class="chart" viewBox="0 0 420 116" preserveAspectRatio="none">
+            <path d="M0 28h420M0 56h420M0 84h420M0 112h420M70 0v116M140 0v116M210 0v116M280 0v116M350 0v116" stroke="#dbe3f2" stroke-width="1" fill="none" />
+            <path d={traces + ' V116H0Z'} fill="#e5ecff" />
+            <path d={traces} vector-effect="non-scaling-stroke" stroke="#2b53de" stroke-width="1.6" fill="none" />
+          </svg>
+          <div class="axis"><span>12:00</span><span>12:05</span><span>12:10</span><span>12:15</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+) : (
+  <div class="project-visual visual-operations" aria-hidden="true">
+    <div class="instrument">
+      <div class="instrument-bar"><span class="struct-mark">⊞</span> Operations <span class="instrument-divider"></span> Fleet overview <span class="instrument-demo">Sample data</span></div>
+      <div class="instrument-main">
+        <div class="instrument-sidebar">
+          <span>WORKSPACE</span>
+          <strong>Overview</strong>
+          <span>Devices</span>
+          <span>Activity</span>
+        </div>
+        <div class="instrument-content">
+          <b>Device fleet</b>
+          <div class="ops-stats">
+            <div><span>REGISTERED</span><strong>128</strong></div>
+            <div><span>REPORTING</span><strong>124</strong></div>
+            <div><span>NEEDS REVIEW</span><strong>04</strong></div>
+          </div>
+          <div class="ops-table">
+            <span>Device ID</span><span>Last check-in</span><span>State</span>
+            <b>DEV–1042</b><span>Just now</span><span><i></i> Online</span>
+            <b>DEV–1038</b><span>2 min ago</span><span><i></i> Online</span>
+            <b>DEV–1016</b><span>1 hour ago</span><span><i></i> Review</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+)}

@@ -1,0 +1,104 @@
+---
+import Icon from './Icon.astro';
+
+const solutions = [
+  { theme: 'product', icon: 'layers', anchor: 'applications', title: 'Build a product', link: 'Product development', description: 'Start with an idea. We’ll help you plan, build, and launch your SaaS product, web app, or mobile app.' },
+  { theme: 'operations', icon: 'flow', anchor: 'automation', title: 'Cut down on manual work', link: 'Tools and automation', description: 'Track requests and approvals in one place instead of passing spreadsheets around or chasing replies by email.' },
+  { theme: 'platform', icon: 'cloud', anchor: 'modernization', title: 'Improve your software', link: 'Updates and support', description: 'Fix slow parts, replace old code in stages, or get help finishing work that’s already started.' },
+] as const;
+---
+<section class="wrap solution-suite section" aria-labelledby="solution-title">
+  <div class="suite-heading">
+    <h2 class="display-heading" id="solution-title">What we can help you with</h2>
+    <p>Come to us with an idea or tell us what’s slowing you down.</p>
+  </div>
+  <div class="solution-grid">
+    {solutions.map(({ theme, icon, anchor, title, description, link }) => (
+      <article class:list={['solution-card', theme]}>
+        <div class="solution-copy">
+          <Icon name={icon} size={24} />
+          <h3>{title}</h3>
+          <p>{description}</p>
+          <a class="text-link" href={`#${anchor}`}>{link} <Icon name="arrow" size={16} /></a>
+        </div>
+        <div class="solution-preview" aria-hidden="true">
+          {theme === 'product' && (
+            <div class="mini-ui">
+              <div class="mini-top"><b>Account settings</b><span>Sample workspace</span></div>
+              <div class="mini-body">
+                <b>Workspace settings</b>
+                <div class="mini-line"><span>Subscription</span><span class="mini-tag">Active</span></div>
+                <div class="mini-line"><span>Team access</span><span class="mini-tag">8 members</span></div>
+              </div>
+            </div>
+          )}
+          {theme === 'operations' && (
+            <div class="mini-ui">
+              <div class="mini-top"><b>Purchase request</b><span>PR-082</span></div>
+              <div class="mini-body">
+                <b>Approval path</b>
+                <div class="mini-line"><span>Department review</span><span class="mini-tag">Approved</span></div>
+                <div class="mini-line"><span>Finance</span><span class="mini-tag">In review</span></div>
+              </div>
+            </div>
+          )}
+          {theme === 'platform' && (
+            <div class="mini-ui">
+              <div class="mini-top"><b>Software release</b><span>Release 2.4</span></div>
+              <div class="mini-body">
+                <b>Deployment checks</b>
+                <div class="mini-line"><span>Staging tests</span><span class="mini-tag">Passed</span></div>
+                <div class="mini-line"><span>Traffic on new version</span><span class="mini-tag">25%</span></div>
+              </div>
+            </div>
+          )}
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .suite-heading { margin-bottom: clamp(19px, 2.9vw, 39px); }
+  .suite-heading > p { max-width: 55ch; margin-top: 13px; color: var(--muted); }
+  .solution-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .solution-card {
+    --feature-fill: #e9effe;
+    --feature-ink: #24449b;
+    --feature-line: #c7d4f5;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--feature-line);
+    border-radius: 11px;
+    background: var(--feature-fill);
+  }
+  .operations { --feature-fill: #e8f1eb; --feature-ink: #23664a; --feature-line: #c6dbcf; }
+  .platform { --feature-fill: #eeebf7; --feature-ink: #57428c; --feature-line: #dbd1ee; }
+  .solution-copy { padding: clamp(14px, 2vw, 25px); }
+  .solution-copy > svg { display: block; margin-bottom: 14px; color: var(--feature-ink); }
+  .solution-copy h3 { margin-bottom: 7px; font: 560 clamp(1.37rem, 2.55vw, 2.15rem)/1.03 var(--display); letter-spacing: -.049em; }
+  .solution-copy p { color: #3e495b; max-width: 36ch; font-size: .92rem; line-height: 1.46; }
+  .solution-copy a { color: var(--feature-ink); margin-top: 5px; }
+  .solution-copy a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .solution-preview { padding: 0 8% 0; min-width: 0; }
+  .mini-ui { min-width: 0; margin-inline: auto; border: 1px solid var(--feature-line); border-bottom: none; border-radius: 7px 7px 0 0; background: #fcfdff; box-shadow: 0 -1px 14px #1c2f5415; color: #25324a; font-size: .76rem; }
+  .mini-top { display: flex; justify-content: space-between; gap: 5px; align-items: center; padding: 8px 9px; border-bottom: 1px solid var(--feature-line); line-height: 1.24; }
+  .mini-top > span { color: #51627d; font: 500 .61rem/1.3 var(--mono); }
+  .mini-body { padding: 9px; }
+  .mini-body > b { display: block; margin-bottom: 5px; }
+  .mini-line { display: flex; justify-content: space-between; align-items: center; gap: 5px; border-block-start: 1px solid #e2e7ef; padding-block: 5px; line-height: 1.25; }
+  .mini-tag { background: var(--feature-fill); color: var(--feature-ink); padding: 3px 5px; font-size: .66rem; text-align: center; }
+
+  @media (max-width: 850px) {
+    .solution-card .solution-copy { padding: 13px; }
+    .mini-top > span { display: none; }
+  }
+  @media (max-width: 690px) {
+    .solution-grid { grid-template-columns: 1fr; }
+    .suite-heading h2 { font-size: min(2.8rem, calc((100vw - 2 * var(--gutter)) / 11.5)); }
+    .solution-card .solution-copy { padding: 17px; }
+    .mini-top > span { display: inline; }
+  }
+</style>

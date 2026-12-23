@@ -1,0 +1,87 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import Icon from '../components/Icon.astro';
+import HeroShowcase from '../components/HeroShowcase.astro';
+import SolutionShowcase from '../components/SolutionShowcase.astro';
+import IntegrationShowcase from '../components/IntegrationShowcase.astro';
+import DeliveryShowcase from '../components/DeliveryShowcase.astro';
+import { capabilities } from '../lib/capabilities';
+---
+<SiteLayout>
+  <section class="wrap hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="eyebrow">From idea to launch</p>
+      <h1 id="hero-title">Build the software your business needs<span>.</span></h1>
+      <p class="hero-description">We design and build web apps, mobile apps, and complete SaaS products, whether you’re starting with an idea or improving software you already use.</p>
+      <div class="hero-actions">
+        <a href="/contact/" class="button button-blue">Tell us your idea <Icon name="up-right" size={18} /></a>
+        <a href="/work/" class="text-link">See project examples <Icon name="arrow" size={16} /></a>
+      </div>
+    </div>
+    <HeroShowcase />
+  </section>
+
+  <div class="capability-rail">
+    <nav class="wrap capability-index" aria-labelledby="index-title">
+      <p class="eyebrow" id="index-title">View a service</p>
+      <ul>
+        {capabilities.map(({ id, shortName, icon }) => (
+          <li><a href={`#${id}`}>
+            <Icon name={icon} size={22} class="index-icon" />
+            <span>{shortName}</span>
+            <Icon name="up-right" size={14} class="index-arrow" />
+          </a></li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+
+  <SolutionShowcase />
+
+  <section id="capabilities" class="section services" aria-labelledby="capabilities-title">
+    <div class="wrap service-layout">
+      <div class="section-intro">
+        <p class="eyebrow">Services</p>
+        <h2 id="capabilities-title" class="display-heading">Build or improve your software.</h2>
+        <p>We can build the whole product or help your team with a specific part of it.</p>
+      </div>
+      <div class="service-list">
+        {capabilities.map(({ id, name, icon, summary, detail, examples }) => (
+          <details class="service" id={id} name="capability">
+            <summary>
+              <span class="service-icon"><Icon name={icon} size={21} /></span>
+              <span>
+                <span class="service-name">{name}</span>
+                <span class="service-summary">{summary}</span>
+              </span>
+              <span class="service-plus"><Icon name="plus" size={20} /></span>
+            </summary>
+            <div class="service-detail">
+              <p>{detail}</p>
+              <ul aria-label="Examples">{examples.map((example) => <li>{example}</li>)}</ul>
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <IntegrationShowcase />
+
+  <DeliveryShowcase />
+</SiteLayout>
+
+<script>
+  function openCapability(hash: string) {
+    const section = document.getElementById(hash.slice(1));
+    if (section instanceof HTMLDetailsElement && section.classList.contains('service')) section.open = true;
+  }
+
+  document.addEventListener('click', (event) => {
+    if (!(event.target instanceof Element)) return;
+    const link = event.target.closest('a');
+    if (link?.getAttribute('href')?.startsWith('#')) openCapability(link.hash);
+  });
+  window.addEventListener('hashchange', () => openCapability(window.location.hash));
+  openCapability(window.location.hash);
+</script>

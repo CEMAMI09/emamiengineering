@@ -1,0 +1,41 @@
+---
+import { mainLinks } from '../lib/site';
+import Brand from './Brand.astro';
+import Icon from './Icon.astro';
+---
+<header class="site-header">
+  <div class="wrap header-inner">
+    <Brand />
+    <nav class="desktop-nav" aria-label="Main">
+      {mainLinks.map(({ href, label }) => <a href={href}>{label}</a>)}
+    </nav>
+    <a class="button button-outline header-cta" href="/contact/" aria-current={Astro.url.pathname === '/contact/' ? 'page' : undefined}>Start a project <Icon name="up-right" size={16} /></a>
+    <details class="mobile-menu">
+      <summary>Menu <span class="menu-lines" aria-hidden="true"></span></summary>
+      <nav aria-label="Mobile">
+        {mainLinks.map(({ href, label }) => <a href={href}>{label}</a>)}
+        <a href="/contact/">Start a project <Icon name="up-right" size={18} /></a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>('.mobile-menu');
+  const toggle = menu?.querySelector('summary');
+
+  if (menu && toggle) {
+    menu.addEventListener('click', (event) => {
+      if (event.target instanceof Element && event.target.closest('a')) menu.open = false;
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && menu.open) {
+        menu.open = false;
+        toggle.focus();
+      }
+    });
+    document.addEventListener('click', (event) => {
+      if (event.target instanceof Node && !menu.contains(event.target)) menu.open = false;
+    });
+  }
+</script>
