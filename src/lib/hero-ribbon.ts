@@ -13,16 +13,18 @@ const palettes: readonly Color[][] = [
   [[10, 58, 126], emblemBlue, [0, 109, 195], [32, 139, 219], [86, 178, 246], [153, 211, 255]],
 ];
 
-function ribbonPoint(longitudinal: number, transverse: number, phase: number, fold: number): Point {
+function ribbonPoint(longitudinal: number, transverse: number, phase: number, fold: number, compact: boolean): Point {
   const drift = Math.sin(phase + longitudinal * 3.6);
   const angle = longitudinal * 4.7 - .64 + drift * .6 + fold * .86;
   const radius = (163 + 50 * Math.sin(longitudinal * Math.PI)) * (fold ? .61 : 1);
   const cross = transverse * radius * Math.cos(angle);
   const depth = transverse * radius * Math.sin(angle);
-  const bend = Math.sin(longitudinal * 2.55);
+  const center = compact
+    ? 170 + 1500 * longitudinal ** 1.65
+    : 158 + 338 * longitudinal + 111 * Math.sin(longitudinal * 2.55);
 
   return {
-    x: 158 + 338 * longitudinal + 111 * bend + 22 * drift + 56 * fold - .87 * cross + .22 * depth,
+    x: center + 22 * drift + 56 * fold - .87 * cross + .22 * depth,
     y: -136 + longitudinal * 780 + 13 * Math.sin(phase + longitudinal * 5) - 21 * fold + .49 * cross + .13 * depth,
   };
 }
@@ -38,13 +40,13 @@ function stripColor(palette: readonly Color[], across: number, position: number,
   return `rgb(${left.map((channel, offset) => Math.round(channel + (right[offset] - channel) * blend + light)).join(',')})`;
 }
 
-function paintRibbon(context: CanvasRenderingContext2D, phase: number, fold: number) {
+function paintRibbon(context: CanvasRenderingContext2D, phase: number, fold: number, compact: boolean) {
   const palette = palettes[fold];
   const edges = Array.from({ length: segments + 1 }, (_, index) => {
     const position = index / segments;
     return {
-      left: ribbonPoint(position, -1, phase, fold),
-      right: ribbonPoint(position, 1, phase, fold),
+      left: ribbonPoint(position, -1, phase, fold, compact),
+      right: ribbonPoint(position, 1, phase, fold, compact),
     };
   });
 
@@ -76,7 +78,7 @@ function paintRibbon(context: CanvasRenderingContext2D, phase: number, fold: num
   for (let strand = 0; strand <= 46; strand++) {
     context.beginPath();
     for (let row = 0; row <= segments; row++) {
-      const { x, y } = ribbonPoint(row / segments, strand / 23 - 1, phase, fold);
+      const { x, y } = ribbonPoint(row / segments, strand / 23 - 1, phase, fold, compact);
       if (row === 0) context.moveTo(x, y);
       else context.lineTo(x, y);
     }
@@ -86,7 +88,7 @@ function paintRibbon(context: CanvasRenderingContext2D, phase: number, fold: num
   }
 }
 
-export function mountHeroRibbon(canvas: HTMLCanvasElement, reducedMotion: MediaQueryList) {
+export function mountHeroRibbon(canvas: HTMLCanvasElement, reducedMotion: MediaQueryList, compactLayout: MediaQueryList) {
   const context = canvas.getContext('2d');
   if (!context) return;
 
@@ -98,8 +100,9 @@ export function mountHeroRibbon(canvas: HTMLCanvasElement, reducedMotion: MediaQ
   function draw() {
     if (!context || !canvas.width || !canvas.height) return;
     context.clearRect(0, 0, width, height);
-    paintRibbon(context, phase, 0);
-    paintRibbon(context, phase, 1);
+    const compact = compactLayout.matches;
+    paintRibbon(context, phase, 0, compact);
+    paintRibbon(context, phase, 1, compact);
     if (!canvas.dataset.ready) canvas.dataset.ready = 'true';
   }
 
@@ -139,6 +142,7 @@ export function mountHeroRibbon(canvas: HTMLCanvasElement, reducedMotion: MediaQ
   }).observe(canvas);
 
   reducedMotion.addEventListener('change', syncAnimation);
+  compactLayout.addEventListener('change', resizeRibbon);
   document.addEventListener('visibilitychange', syncAnimation);
   syncAnimation();
 }

@@ -248,9 +248,13 @@ const pointIcons = ['frame', 'flow', 'layers'] as const;
     .delivery-stage, .delivery-stage[open] { border-color: transparent; }
   }
   @media (max-width: 970px) {
-    .delivery-stages { grid-template-columns: 1fr; gap: 9px; transition: none; }
+    .delivery-stages { --stage-gap: 18px; grid-template-columns: 1fr; transition: none; }
     .delivery-stage { min-height: 0; }
-    .delivery-stage:not(:last-child)::after, .stage-watermark { display: none; }
+    .delivery-stage:not(:last-child)::after {
+      inset: calc(100% + var(--stage-gap) / 2) auto auto 50%;
+      transform: translate(-50%, -50%) rotate(90deg);
+    }
+    .stage-watermark { display: none; }
     .stage-summary { padding-bottom: var(--stage-pad); }
     .stage-intro { max-width: 37ch; margin-top: 7px; }
     .delivery-stage[open] .stage-summary { padding-bottom: 10px; }
