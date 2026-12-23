@@ -4,7 +4,7 @@ export const site = {
   name: 'Emami Engineering',
   description: 'Emami Engineering builds SaaS products and custom apps, connects your tools, and helps improve software you already use.',
   email: PUBLIC_CONTACT_EMAIL || undefined,
-  origin: PUBLIC_SITE_URL || undefined,
+  origin: PUBLIC_SITE_URL || import.meta.env.SITE || undefined,
 };
 
 export const mainLinks = [

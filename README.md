@@ -19,7 +19,7 @@ Set the following build variables in your hosting environment or in a local `.en
 
 | Variable | Purpose |
 | --- | --- |
-| `PUBLIC_SITE_URL` | The live HTTPS origin. Enables canonical URLs, social sharing images, the sitemap, and indexing. Leave unset for a preview build. |
+| `PUBLIC_SITE_URL` | The live HTTPS origin. Enables canonical URLs, social sharing images, the sitemap, and indexing. Vercel production uses its production domain by default. Leave this unset for preview builds. |
 | `PUBLIC_CONTACT_EMAIL` | A verified inquiry inbox. Enables the email link and the option to open a prepared draft in the visitor’s email app. When unset, the inquiry page offers a copyable draft. |
 
 Build with `npm ci` and `npm run build`, publish `dist/`, and configure your static host to serve `404.html` for missing routes. The form prepares the inquiry locally. The visitor sends it from their own email app. No backend or paid service is required.
