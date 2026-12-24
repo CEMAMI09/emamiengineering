@@ -1,6 +1,6 @@
 # Emami Engineering
 
-A static Astro site for Emami Engineering, a custom software engineering firm. The home page covers six capability areas, integrations, and engagement options. The Work page contains project concepts and engineering background. The work pages include illustrative concepts, an independent project, and prior professional experience. The inquiry page prepares a draft in the visitor’s browser.
+A static Astro site for Emami Engineering, a custom software engineering firm. The home page covers six capability areas, integrations, and engagement options. The Work page contains project concepts and engineering background. The work pages include illustrative concepts, an independent project, and prior professional experience. The contact page supports Formspree submissions.
 
 ## Run it locally
 
@@ -20,9 +20,10 @@ Set the following build variables in your hosting environment or in a local `.en
 | Variable | Purpose |
 | --- | --- |
 | `PUBLIC_SITE_URL` | The live HTTPS origin. Enables canonical URLs, social sharing images, the sitemap, and indexing. Vercel production uses its production domain by default. Leave this unset for preview builds. |
-| `PUBLIC_CONTACT_EMAIL` | A verified inquiry inbox. Enables the email link and the option to open a prepared draft in the visitor’s email app. When unset, the inquiry page offers a copyable draft. |
+| `PUBLIC_FORMSPREE_ENDPOINT` | Optional override for the Emami Engineering Formspree endpoint. Set the recipient in Formspree. |
+| `PUBLIC_CONTACT_EMAIL` | An optional public email address to show on the contact page. |
 
-Build with `npm ci` and `npm run build`, publish `dist/`, and configure your static host to serve `404.html` for missing routes. The form prepares the inquiry locally. The visitor sends it from their own email app. No backend or paid service is required.
+Build with `npm ci` and `npm run build`, publish `dist/`, and configure your static host to serve `404.html` for missing routes. The contact page submits to Formspree and displays a confirmation after the submission succeeds.
 
 Capabilities and project content live in [src/lib](src/lib). The medical technology page uses a purpose-built illustrative interface and includes no employer screenshots or client results. Confirm the description of prior work before publication. The Struct page describes the project’s engineering focus without publishing performance claims.
 

@@ -2,7 +2,6 @@
 import SiteLayout from '../layouts/SiteLayout.astro';
 import Icon from '../components/Icon.astro';
 import { site } from '../lib/site';
-
 import { capabilities } from '../lib/capabilities';
 
 const inquiries = [...capabilities.map(({ name }) => name), 'Something else'];
@@ -20,33 +19,33 @@ const inquiries = [...capabilities.map(({ name }) => name), 'Something else'];
       </div>
     </div>
     <div class="inquiry-panel">
-      <h2>Your project</h2>
-      <p id="inquiry-instructions">{site.email ? 'We’ll open an email draft you can edit and send.' : 'Fill this in to make a draft you can copy and share.'}</p>
-      <form id="inquiry-form" data-email={site.email} aria-describedby="inquiry-instructions" hidden>
-        <div class="field-pair">
-          <label>Your name <input name="name" autocomplete="name" placeholder="Jane Smith" maxlength="100" required /></label>
-          <label>Work email <input name="email" type="email" autocomplete="email" placeholder="jane@company.com" maxlength="254" required /></label>
-        </div>
-        <label>Company <small>(optional)</small><input name="company" autocomplete="organization" maxlength="150" placeholder="Company name" /></label>
-        <label>What kind of help do you need?
-          <select name="type">
-            <option value="">Select a project type</option>
-            {inquiries.map((item) => <option>{item}</option>)}
-          </select>
-        </label>
-        <label>Tell us about the project
-          <textarea name="details" rows="5" maxlength="1500" required placeholder="What should the software help you do?"></textarea>
-        </label>
+      <h2 id="inquiry-title">Your project</h2>
+      <p id="inquiry-instructions">Tell us about the project and we’ll get back to you by email.</p>
+      <form id="inquiry-form" action={site.contactFormEndpoint} method="post" aria-labelledby="inquiry-title" aria-describedby="inquiry-instructions">
+        <fieldset class="inquiry-fields">
+          <div class="field-pair">
+            <label>Your name <input name="name" autocomplete="name" placeholder="Jane Smith" maxlength="100" required /></label>
+            <label>Work email <input name="email" type="email" autocomplete="email" placeholder="jane@company.com" maxlength="254" required /></label>
+          </div>
+          <div class="field-pair">
+            <label>Company <small>(optional)</small><input name="company" autocomplete="organization" maxlength="150" placeholder="Company name" /></label>
+            <label>Phone number <small>(optional)</small><input name="phone" type="tel" autocomplete="tel" maxlength="40" /></label>
+          </div>
+          <label>What kind of help do you need?
+            <select name="type">
+              <option value="">Select a project type</option>
+              {inquiries.map((item) => <option>{item}</option>)}
+            </select>
+          </label>
+          <label>Tell us about the project
+            <textarea name="details" rows="5" maxlength="1500" required placeholder="What should the software help you do?"></textarea>
+          </label>
+        </fieldset>
         <div class="inquiry-actions">
-          {site.email && <button type="submit" name="action" value="email" class="button button-blue">Open email draft <Icon name="up-right" size={17} /></button>}
-          <button type="submit" name="action" value="copy" class:list={['button', site.email ? 'button-outline' : 'button-blue']}>Copy draft <Icon name="arrow" size={17} /></button>
+          <button type="submit" class="button button-blue">Send inquiry <Icon name="up-right" size={17} /></button>
         </div>
         <p class="form-feedback" role="status"></p>
-        <label class="inquiry-fallback" hidden>Your draft <textarea readonly rows="8"></textarea></label>
       </form>
-      <noscript>
-        {site.email ? <a class="text-link" href={`mailto:${site.email}`}>Email your project details <Icon name="up-right" size={16} /></a> : <p>Turn on JavaScript to make a draft.</p>}
-      </noscript>
     </div>
   </section>
 </SiteLayout>
@@ -55,64 +54,51 @@ const inquiries = [...capabilities.map(({ name }) => name), 'Something else'];
   const form = document.querySelector<HTMLFormElement>('#inquiry-form');
 
   if (form) {
+    const fields = form.querySelector<HTMLFieldSetElement>('.inquiry-fields')!;
+    const sendButton = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
     const feedback = form.querySelector<HTMLElement>('.form-feedback')!;
-    const fallback = form.querySelector<HTMLLabelElement>('.inquiry-fallback')!;
-    const draft = fallback.querySelector<HTMLTextAreaElement>('textarea')!;
-    form.hidden = false;
 
     form.addEventListener('input', () => {
       feedback.textContent = '';
-      fallback.hidden = true;
+      delete feedback.dataset.status;
     });
 
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
+      if (sendButton.disabled) return;
+      delete feedback.dataset.status;
 
-      const fields = new FormData(form);
-      const name = String(fields.get('name')).trim();
-      const email = String(fields.get('email')).trim();
-      const company = String(fields.get('company')).trim();
-      const type = String(fields.get('type')).trim();
-      const details = String(fields.get('details')).trim();
+      const submission = new FormData(form);
+      const name = String(submission.get('name')).trim();
+      const details = String(submission.get('details')).trim();
 
       if (!name || !details) {
+        feedback.dataset.status = 'error';
         feedback.textContent = 'Enter your name and a few details about the project.';
         form.querySelector<HTMLInputElement | HTMLTextAreaElement>(name ? '[name="details"]' : '[name="name"]')?.focus();
         return;
       }
 
-      const subject = type ? `Project request for ${type}` : 'Project request';
-      const body = [
-        'Hello Emami Engineering,',
-        details,
-        [name, company, email].filter(Boolean).join('\n'),
-      ].join('\n\n');
-
-      if (event.submitter instanceof HTMLButtonElement && event.submitter.value === 'email' && form.dataset.email) {
-        const mailto = `mailto:${form.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-        if (mailto.length <= 2000) {
-          window.location.href = mailto;
-          feedback.textContent = 'Check the draft in your email app, or copy it to send it another way.';
-          return;
-        }
-
-        draft.value = `${subject}\n\n${body}`;
-        fallback.hidden = false;
-        draft.focus();
-        draft.select();
-        feedback.textContent = 'Copy the full draft below into your email app.';
-        return;
-      }
+      fields.disabled = true;
+      sendButton.disabled = true;
+      feedback.textContent = 'Sending your inquiry…';
 
       try {
-        await navigator.clipboard.writeText(`${subject}\n\n${body}`);
-        feedback.textContent = 'Draft copied.';
+        const response = await fetch(form.action, {
+          method: 'POST',
+          body: submission,
+          headers: { Accept: 'application/json' },
+        });
+        if (!response.ok) throw new Error('Formspree rejected the submission');
+        form.reset();
+        feedback.dataset.status = 'success';
+        feedback.textContent = 'Thanks for reaching out. We received your inquiry.';
       } catch {
-        draft.value = `${subject}\n\n${body}`;
-        fallback.hidden = false;
-        draft.focus();
-        draft.select();
-        feedback.textContent = 'Select and copy the draft below.';
+        feedback.dataset.status = 'error';
+        feedback.textContent = 'Your inquiry couldn’t be sent. Please try again.';
+      } finally {
+        fields.disabled = false;
+        sendButton.disabled = false;
       }
     });
   }

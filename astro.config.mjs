@@ -11,6 +11,12 @@ export default defineConfig({
     schema: {
       PUBLIC_SITE_URL: envField.string({ context: 'client', access: 'public', optional: true, url: true }),
       PUBLIC_CONTACT_EMAIL: envField.string({ context: 'client', access: 'public', optional: true, email: true }),
+      PUBLIC_FORMSPREE_ENDPOINT: envField.string({
+        context: 'client',
+        access: 'public',
+        url: true,
+        default: 'https://formspree.io/f/mbgypbwz',
+      }),
     },
   },
 });
