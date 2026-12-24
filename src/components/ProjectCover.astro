@@ -1,18 +1,19 @@
 ---
 interface Props {
-  sizes: string;
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
   priority?: boolean;
 }
-const { sizes, priority = false } = Astro.props;
+const { src, width, height, alt, priority = false } = Astro.props;
 ---
 <img
   class="project-cover"
-  src="/images/device-operations-study-960.webp"
-  srcset="/images/device-operations-study-560.webp 560w, /images/device-operations-study-960.webp 960w, /images/device-operations-study-1500.webp 1500w"
-  {sizes}
-  width="1500"
-  height="1000"
-  alt=""
+  {src}
+  {width}
+  {height}
+  {alt}
   loading={priority ? 'eager' : 'lazy'}
   fetchpriority={priority ? 'high' : undefined}
   decoding="async"

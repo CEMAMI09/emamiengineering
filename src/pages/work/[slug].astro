@@ -3,7 +3,6 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
 import Icon from '../../components/Icon.astro';
 import ConceptVisual from '../../components/ConceptVisual.astro';
 import ProjectCover from '../../components/ProjectCover.astro';
-import ProjectVisual from '../../components/ProjectVisual.astro';
 import { projects } from '../../lib/work';
 
 export function getStaticPaths() {
@@ -26,15 +25,15 @@ const nextProject = projects[(currentIndex + 1) % projects.length];
         <ConceptVisual variant={project.visual} />
         <figcaption>Example screen with sample data.</figcaption>
       </figure>
-    ) : project.slug === 'medical-technology' ? (
-      <figure class="case-media">
-        <div class="case-cover"><ProjectCover priority sizes="(max-width: 690px) 94vw, (max-width: 1470px) 92vw, 1360px" /></div>
-        <figcaption>Mockup of a tool for managing connected devices.</figcaption>
-      </figure>
     ) : (
-      <figure class="case-interface">
-        <ProjectVisual variant="struct" />
-        <figcaption>Mockup with sample data.</figcaption>
+      <figure class="case-media">
+        <div class:list={['case-photo-frame', `case-photo-${project.slug}`]}>
+          <ProjectCover {...project.cover} priority />
+        </div>
+        <figcaption>
+          <span>{project.coverCaption}</span>
+          <a href={project.cover.src} target="_blank" rel="noopener">Full size <Icon name="up-right" size={13} /></a>
+        </figcaption>
       </figure>
     )}
     <div class="case-body">
@@ -52,11 +51,18 @@ const nextProject = projects[(currentIndex + 1) % projects.length];
         ))}
       </div>
     </div>
-    {project.slug === 'medical-technology' && (
-      <figure class="case-interface">
-        <ProjectVisual variant={project.slug} />
-        <figcaption>Mockup with sample data.</figcaption>
-      </figure>
+    {'gallery' in project && (
+      <div class="case-gallery">
+        {project.gallery.map(({ caption, ...image }) => (
+          <figure class="case-media">
+            <div class="case-photo-frame"><ProjectCover {...image} /></div>
+            <figcaption>
+              <span>{caption}</span>
+              <a href={image.src} target="_blank" rel="noopener">Full size <Icon name="up-right" size={13} /></a>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
     )}
     <a class="next-project" href={`/work/${nextProject.slug}/`}>
       <div><span class="eyebrow">Next project</span><strong>{nextProject.title}</strong></div>
@@ -64,3 +70,28 @@ const nextProject = projects[(currentIndex + 1) % projects.length];
     </a>
   </article>
 </SiteLayout>
+
+<style>
+  .case-photo-frame {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    place-items: center;
+    padding: clamp(7px, 1.3vw, 17px);
+    border: 1px solid #d4d9e3;
+    border-radius: 8px;
+    background: #e7ebef;
+  }
+  .case-photo-frame :global(.project-cover) { width: auto; height: auto; max-width: 100%; object-fit: contain; object-position: center; }
+  .case-photo-struct { border-color: #242332; background: #14131c; }
+  .case-photo-frame :global(.project-cover)[fetchpriority="high"] { max-height: clamp(176px, 54vw, 630px); }
+  .case-media figcaption { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 14px; }
+  .case-media figcaption a { display: inline-flex; align-items: center; gap: 5px; color: var(--blue-deep); }
+  .case-media figcaption a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .case-gallery { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: start; gap: clamp(12px, 2.2vw, 26px); }
+  .case-gallery .case-photo-frame { background: #edf0f4; }
+
+  @media (max-width: 850px) {
+    .case-gallery { grid-template-columns: 1fr; gap: 24px; }
+    .case-gallery figure:last-child { width: min(100%, 560px); justify-self: center; }
+  }
+</style>

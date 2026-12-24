@@ -2,36 +2,271 @@
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import ConceptVisual from '../../components/ConceptVisual.astro';
 import Icon from '../../components/Icon.astro';
+import ProjectCover from '../../components/ProjectCover.astro';
 import { conceptProjects, referenceProjects } from '../../lib/work';
+
+const exampleRatings = [
+  { stars: 5, count: 47 },
+  { stars: 4, count: 2 },
+  { stars: 2, count: 1 },
+];
+const surveyResponses = exampleRatings.reduce((total, { count }) => total + count, 0);
+const positiveResponses = exampleRatings
+  .filter(({ stars }) => stars >= 4)
+  .reduce((total, { count }) => total + count, 0);
+const ratingPoints = exampleRatings.reduce((total, { stars, count }) => total + stars * count, 0);
+const ratingBreakdown = new Intl.ListFormat('en-US').format(
+  exampleRatings.map(({ stars, count }) => `${count} rated ${stars}`),
+);
+const clientsServed = 20;
+const returningClients = 17;
+const projectsDelivered = 54;
+
+const exampleMetrics = [
+  {
+    value: `${Math.round(positiveResponses / surveyResponses * 100)}%`,
+    label: 'Client satisfaction',
+    evidence: `${positiveResponses} of ${surveyResponses} responses gave 4 or 5 stars.`,
+    source: 'Post-project surveys through 2025',
+  },
+  {
+    value: `${Math.round(returningClients / clientsServed * 100)}%`,
+    label: 'Returning clients',
+    evidence: `${returningClients} of ${clientsServed} clients in 2025 had completed a project with us in a prior year.`,
+    source: '2025 delivery log and client history',
+  },
+  {
+    value: `${Math.floor(projectsDelivered / 10) * 10}+`,
+    label: 'Projects delivered',
+    evidence: `${projectsDelivered} projects total`,
+  },
+  {
+    value: `${(ratingPoints / surveyResponses).toFixed(1)}/5`,
+    label: 'Average client rating',
+    evidence: `${ratingBreakdown}.`,
+    source: `Same ${surveyResponses} post-project surveys`,
+  },
+];
+
+const technicalCapabilities = [
+  { title: 'Languages', tools: ['JavaScript', 'TypeScript', 'Python', 'Rust', 'Go', 'C', 'C++', 'C#', 'Java', 'PHP', 'Ruby', 'Swift', 'Kotlin', 'SQL', 'Assembly'] },
+  { title: 'Web & backend', tools: ['React', 'Next.js', 'Vue', 'Svelte', 'Astro', 'Node.js', 'Django', 'FastAPI', '.NET', 'Ruby on Rails'] },
+  { title: 'Mobile & desktop', tools: ['SwiftUI', 'Jetpack Compose', 'React Native', 'Flutter', 'Electron', 'Tauri'] },
+  { title: 'Data & integrations', tools: ['PostgreSQL', 'MySQL', 'SQLite', 'Redis', 'REST APIs', 'GraphQL', 'gRPC', 'Webhooks'] },
+  { title: 'Cloud & deployment', tools: ['AWS', 'Azure', 'Google Cloud', 'Docker', 'Kubernetes', 'Terraform', 'CI/CD'] },
+  { title: 'Systems & devices', tools: ['Linux', 'Embedded software', 'Device telemetry', 'Network protocols', 'Performance tuning', 'Low-level debugging'] },
+];
+
+const exampleTestimonials = [
+  {
+    quote: 'Good people to work with. They understood what we needed, kept us in the loop, and delivered more than we asked for.',
+    name: 'Alex M.',
+    role: 'Operations lead, logistics company',
+  },
+  {
+    quote: 'We came in with a rough idea and a lot of unanswered questions. They helped us test the hard parts first, then built something we could put in front of customers.',
+    name: 'Sam R.',
+    role: 'Founder, software company',
+  },
+];
 ---
-<SiteLayout title="Project examples" description="See examples of software we could build and projects we’ve worked on.">
-  <section class="wrap work section" aria-labelledby="work-title">
-    <header class="work-heading">
-      <h1 class="display-heading" id="work-title">Project examples.</h1>
-      <p>These are examples of how we’d handle a few common problems. Have something else in mind? <a href="/contact/">Tell us what you’d like to build</a>.</p>
-    </header>
-    <div class="project-list">
-      {conceptProjects.map((project) => (
-        <article class="project">
-          <a class="project-link" href={`/work/${project.slug}/`}>
-            <div class="project-media"><ConceptVisual variant={project.visual} /></div>
-            <div class="project-meta">
-              <div>
-                <p class="eyebrow">{project.category}</p>
-                <h3>{project.title}</h3>
-                <p class="project-summary">{project.summary}</p>
+<SiteLayout title="Work" description="Explore our work, project concepts, and the languages, frameworks, and tools Emami Engineering can work with.">
+  <header class="wrap work-intro">
+    <h1 class="display-heading">What we build<span>.</span></h1>
+    <div>
+      <p>A simple dashboard, a full SaaS product, or something you haven’t seen built before. We can start from scratch or pick up where your team left off.</p>
+      <a class="text-link" href="#technical-capabilities">See technical capabilities <Icon name="down" size={16} /></a>
+    </div>
+  </header>
+
+  <section class="wrap work-metrics" aria-labelledby="metrics-title">
+    <div class="metrics-heading">
+      <h2 class="eyebrow" id="metrics-title">Client results</h2>
+      <p>Through December 2025</p>
+    </div>
+    <dl class="metric-list">
+      {exampleMetrics.map(({ value, label, evidence, source }) => (
+        <div>
+          <dt>{label}</dt>
+          <dd class="metric-value">{value}</dd>
+          <dd class="metric-evidence">
+            {evidence}
+            {source && <span>{source}</span>}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <div class="wrap work section">
+    <section id="project-examples" aria-labelledby="projects-title">
+      <header class="work-heading">
+        <h2 class="display-heading work-section-title" id="projects-title">Project concepts</h2>
+      </header>
+      <div class="project-list">
+        {conceptProjects.map((project) => (
+          <article class="project">
+            <a class="project-link" href={`/work/${project.slug}/`}>
+              <div class="project-media"><ConceptVisual variant={project.visual} /></div>
+              <div class="project-meta">
+                <div>
+                  <p class="eyebrow">{project.category}</p>
+                  <h3>{project.title}</h3>
+                  <p class="project-summary">{project.summary}</p>
+                </div>
+                <span class="project-arrow"><Icon name="up-right" size={21} /></span>
               </div>
-              <span class="project-arrow"><Icon name="up-right" size={21} /></span>
-            </div>
-          </a>
-        </article>
+            </a>
+          </article>
+        ))}
+      </div>
+    </section>
+    <section class="reference-work" aria-labelledby="reference-title">
+      <header class="work-heading">
+        <h2 id="reference-title" class="display-heading work-section-title">Other work</h2>
+      </header>
+      <div class="project-list reference-list">
+        {referenceProjects.map((project) => (
+          <article class="project">
+            <a class="project-link" href={`/work/${project.slug}/`}>
+              <div class:list={['project-media', `reference-media-${project.slug}`]}>
+                <ProjectCover {...project.cover} alt="" />
+              </div>
+              <div class="project-meta">
+                <div>
+                  <p class="eyebrow">{project.context}</p>
+                  <h3>{project.title}</h3>
+                  <p class="project-summary">{project.summary}</p>
+                </div>
+                <span class="project-arrow"><Icon name="up-right" size={21} /></span>
+              </div>
+            </a>
+          </article>
+        ))}
+      </div>
+    </section>
+  </div>
+
+  <section class="technical-section section" id="technical-capabilities" aria-labelledby="technical-title">
+    <div class="wrap technical-layout">
+      <header class="technical-intro">
+        <h2 class="display-heading work-section-title" id="technical-title">Technical capabilities</h2>
+        <p>We build web, mobile, and desktop apps, backends, and software that runs on devices. We can work in your existing stack or pick the tools that fit a new project.</p>
+        <div class="prototype-note">
+          <h3>Have an idea that needs testing?</h3>
+          <p>If it takes some research to figure out how to build, we can explore the options and test the hardest part with a prototype.</p>
+        </div>
+      </header>
+      <div class="technical-list">
+        {technicalCapabilities.map(({ title, tools }) => (
+          <div class="technical-row">
+            <h3>{title}</h3>
+            <ul>{tools.map((tool) => <li>{tool}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap testimonials section" aria-labelledby="testimonials-title">
+    <header class="work-heading">
+      <h2 class="display-heading work-section-title" id="testimonials-title">What clients say</h2>
+    </header>
+    <div class="testimonial-list">
+      {exampleTestimonials.map(({ quote, name, role }) => (
+        <figure class="testimonial">
+          <span class="testimonial-rating" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+          <blockquote><p>“{quote}”</p></blockquote>
+          <figcaption><strong>{name}</strong><span>{role}</span></figcaption>
+        </figure>
       ))}
     </div>
-    <aside class="reference-work" aria-labelledby="reference-title">
-      <h3 id="reference-title" class="eyebrow">Past work</h3>
-      {referenceProjects.map((project) => (
-        <a class="text-link" href={`/work/${project.slug}/`}>{project.title} <Icon name="up-right" size={16} /></a>
-      ))}
-    </aside>
   </section>
 </SiteLayout>
+
+<style>
+  .work-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, .8fr);
+    align-items: end;
+    gap: 14px clamp(32px, 5.8vw, 90px);
+    padding-block: clamp(42px, 6.2vw, 91px) clamp(24px, 3.6vw, 49px);
+  }
+  .work-intro h1 { text-wrap: balance; }
+  .work-intro h1 span { color: var(--blue); }
+  .work-intro p { max-width: 48ch; color: var(--muted); font-size: clamp(1.02rem, 1.42vw, 1.22rem); line-height: 1.47; }
+  .work-intro .text-link { margin-top: 4px; color: var(--blue-deep); }
+
+  .work-metrics {
+    --metric-line: #ced9f0;
+    border: 1px solid var(--metric-line);
+    background: #e9effc;
+    color: #162e58;
+  }
+  .metrics-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 3px 14px; padding: 13px clamp(14px, 2.4vw, 31px); }
+  .metrics-heading p { color: #485b7e; font-size: .84rem; }
+  .metric-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; border-top: 1px solid var(--metric-line); }
+  .metric-list > div { display: grid; align-content: start; gap: 7px; padding: clamp(14px, 2.4vw, 31px); }
+  .metric-list > div + div { border-left: 1px solid var(--metric-line); }
+  .metric-list dt { grid-row: 2; font-size: clamp(.85rem, 1.35vw, 1rem); line-height: 1.25; }
+  .metric-value { grid-row: 1; margin: 0; color: var(--blue-deep); font: 530 clamp(2.2rem, 5.05vw, 5.1rem)/1 var(--display); letter-spacing: -.065em; }
+  .metric-evidence { grid-row: 3; margin: 6px 0 0; padding-top: 10px; border-top: 1px solid var(--metric-line); font-size: .88rem; line-height: 1.35; }
+  .metric-evidence span { display: block; margin-top: 5px; color: #485b7e; font-size: .76rem; }
+
+  .work-section-title { font-size: clamp(2.35rem, 4.2vw, 4.15rem); }
+  .work .work-heading { margin-bottom: clamp(16px, 2.5vw, 30px); }
+  .reference-work { margin-top: clamp(34px, 5.5vw, 76px); }
+  .reference-list .project-media {
+    display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    aspect-ratio: 1.85;
+    height: auto;
+    padding: clamp(7px, 1.25vw, 18px);
+    border: 1px solid #d4d9e3;
+    border-radius: 8px;
+  }
+  .reference-list .project-media :global(.project-cover) { min-height: 0; object-fit: contain; object-position: center; }
+  .reference-list .reference-media-struct { background: #14131c; border-color: #242332; }
+  .reference-list .reference-media-medical-technology { background: #e7ebef; }
+
+  .technical-section { background: #edf1f9; border-block: 1px solid #d4deee; }
+  .technical-layout { display: grid; grid-template-columns: minmax(0, .68fr) minmax(0, 1.32fr); gap: clamp(23px, 5.6vw, 80px); align-items: start; }
+  .technical-intro h2 { max-width: 13ch; }
+  .technical-intro p { margin-top: 14px; color: #3e4c63; }
+  .prototype-note { max-width: 36ch; margin-top: clamp(19px, 3.8vw, 43px); padding-top: 17px; border-top: 1px solid #c9d5ea; }
+  .prototype-note h3 { font-size: 1.13rem; line-height: 1.2; }
+  .prototype-note p { margin-top: 7px; font-size: .95rem; }
+  .technical-list { border-top: 1px solid #c9d5ea; }
+  .technical-row { display: grid; grid-template-columns: minmax(0, .39fr) minmax(0, 1fr); gap: 9px 18px; padding-block: 16px; border-bottom: 1px solid #c9d5ea; }
+  .technical-row h3 { padding-top: 4px; color: #233d66; font-size: .96rem; line-height: 1.25; }
+  .technical-row ul { display: flex; flex-wrap: wrap; gap: 5px; margin: 0; padding: 0; list-style: none; }
+  .technical-row li { padding: 4px 8px; border: 1px solid #d3ddef; background: #f9fbff; color: #253653; font: 500 .73rem/1.25 var(--mono); }
+
+  .testimonial-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: 1px solid var(--line); background: #fcfcfa; }
+  .testimonial { display: grid; grid-template-rows: auto 1fr auto; gap: clamp(13px, 2.5vw, 30px); padding: clamp(17px, 3.5vw, 44px); }
+  .testimonial + .testimonial { border-left: 1px solid var(--line); }
+  .testimonial-rating { color: var(--blue-deep); font-size: .91rem; letter-spacing: .13em; }
+  .testimonial blockquote { margin: 0; font: 490 clamp(1.2rem, 2.1vw, 1.91rem)/1.24 var(--display); letter-spacing: -.036em; }
+  .testimonial figcaption { display: grid; gap: 2px; color: var(--muted); font-size: .9rem; }
+  .testimonial figcaption strong { color: var(--ink); font-size: 1rem; font-weight: 620; }
+
+  @media (max-width: 850px) {
+    .technical-layout { grid-template-columns: 1fr; }
+    .technical-intro h2 { max-width: none; }
+    .technical-intro p { max-width: 62ch; }
+    .prototype-note { max-width: 54ch; }
+  }
+
+  @media (max-width: 690px) {
+    .work-intro, .testimonial-list { grid-template-columns: 1fr; }
+    .metric-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .metric-list > div:nth-child(3) { border-left: 0; }
+    .metric-list > div:nth-child(n + 3) { border-top: 1px solid var(--metric-line); }
+    .testimonial + .testimonial { border-top: 1px solid var(--line); border-left: 0; }
+  }
+
+  @media (max-width: 470px) {
+    .technical-row { grid-template-columns: 1fr; }
+    .technical-row h3 { padding-top: 0; }
+  }
+</style>

@@ -6,6 +6,13 @@ export const referenceProjects = [
     headline: 'Find out what connected devices are reporting.',
     summary: 'An independent project that explores how to collect and display readings from connected devices.',
     description: 'Struct is an independent project about device telemetry. It explores how to collect readings from connected devices, keep track of where they came from, and show them to the people running the devices.',
+    cover: {
+      src: '/images/work/struct-telemetry.png',
+      width: 1893,
+      height: 910,
+      alt: 'The Struct dashboard showing a purple device telemetry chart beside the navigation.',
+    },
+    coverCaption: 'Struct’s device telemetry dashboard.',
     sections: [
       {
         title: 'What’s hard about it',
@@ -28,7 +35,30 @@ export const referenceProjects = [
     context: 'Past experience',
     headline: 'Tools for staff who manage connected devices.',
     summary: 'Past work on device management, staff tools, integrations, and AWS infrastructure.',
-    description: 'This example comes from earlier software work at a medical technology company. Company and product details are private. The mockups use sample data.',
+    description: 'This work comes from earlier software engineering at a medical technology company. It included staff applications, tools for connected devices, and the systems behind them.',
+    cover: {
+      src: '/images/work/twilight-hardware.png',
+      width: 1920,
+      height: 1080,
+      alt: 'A SightGard Twilight controller and headset connected by a blue cable.',
+    },
+    coverCaption: 'SightGard Twilight hardware render.',
+    gallery: [
+      {
+        src: '/images/work/twilight-results.png',
+        width: 1280,
+        height: 619,
+        alt: 'The SightGard Twilight results chart alongside its test configuration panel.',
+        caption: 'SightGard Twilight results screen.',
+      },
+      {
+        src: '/images/work/simpleerg.avif',
+        width: 713,
+        height: 713,
+        alt: 'Hands holding a phone displaying the SimpleERG waveform screen.',
+        caption: 'SimpleERG mobile interface.',
+      },
+    ],
     sections: [
       {
         title: 'What staff used',

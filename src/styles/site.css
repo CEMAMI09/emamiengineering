@@ -142,9 +142,6 @@ summary::-webkit-details-marker { display: none; }
   transition: background-color .25s, border-color .25s, color .25s;
 }
 .project-link:is(:hover, :focus-visible) .project-arrow { border-color: var(--blue); background: var(--blue); color: white; }
-.reference-work { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 24px; margin-top: 24px; }
-.reference-work .eyebrow { color: var(--muted); }
-.reference-work .text-link { font-size: .85rem; }
 
 .concept-visual {
   --concept-line: #d7deeb;
@@ -370,7 +367,6 @@ summary::-webkit-details-marker { display: none; }
 .case-header { margin: clamp(19px, 3.5vw, 48px) 0 29px; }
 .case-header h1, .contact-intro h1, .not-found h1 { margin: 11px 0 16px; font: 500 clamp(3.25rem, 8vw, 8.1rem)/.96 var(--display); letter-spacing: -.055em; }
 .case-deck { max-width: 40ch; color: var(--muted); font-size: clamp(1.05rem, 2.25vw, 1.72rem); line-height: 1.4; }
-.case-cover { height: clamp(260px, 42vw, 570px); }
 .case-interface .project-visual { min-height: clamp(260px, 39vw, 535px); }
 .case-media figcaption, .case-interface figcaption { margin-top: 9px; color: var(--muted); font: 500 .73rem/1.4 var(--mono); }
 .case-body { display: grid; grid-template-columns: .44fr 1fr; gap: 25px; margin: clamp(32px, 6vw, 80px) 0; }
@@ -469,12 +465,9 @@ summary::-webkit-details-marker { display: none; }
   .service summary { padding-block: 15px; gap: 11px; }
   .service-summary { font-size: .87rem; }
   .service-detail { padding: 2px 15px 16px 39px; font-size: .9rem; }
-  .reference-work { gap: 3px 14px; }
-  .reference-work .eyebrow { flex-basis: 100%; }
   .footer-invitation-inner { flex-direction: column; align-items: start; }
   .footer-base { grid-template-columns: 1fr; }
   .footer-base nav { gap: 0 18px; font-size: .87rem; }
-  .case-cover { height: auto; aspect-ratio: 1.46; }
   .case-interface .project-visual { min-height: 0; aspect-ratio: 1.46; }
 }
 
